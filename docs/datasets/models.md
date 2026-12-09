@@ -1,41 +1,74 @@
 # Μοντέλα
 
-Το GlossAPI έχει δημοσιεύσει τρία μοντέλα στο [Hugging Face](https://huggingface.co/glossAPI). Η κύρια αποστολή του project είναι τα δεδομένα· τα μοντέλα δείχνουν ότι τα δεδομένα χρησιμεύουν και αποτελούν βάση για συνέχεια.
+Το GlossAPI έχει δημοσιεύσει τρία μοντέλα στο [Hugging Face](https://huggingface.co/glossAPI). Η κύρια αποστολή του project είναι τα δεδομένα· τα μοντέλα δείχνουν ότι τα δεδομένα χρησιμεύουν και αποτελούν βάση για τη συνέχεια.
 
-| Μοντέλο | Τι κάνει | Βάση | Άδεια | Τελ. αλλαγή |
-|---|---|---|---|---|
-| [Kategoriopoiitis_Ellinikon_Poikilion](https://huggingface.co/glossAPI/Kategoriopoiitis_Ellinikon_Poikilion) | Ταξινόμηση κειμένου σε ποικιλίες της ελληνικής | `nlpaueb/bert-base-greek-uncased-v1` | EUPL 1.1 | 2025-01 |
-| [apertus-8b-greek-cpt](https://huggingface.co/glossAPI/apertus-8b-greek-cpt) | Συνεχιζόμενη προεκπαίδευση (CPT) στα ελληνικά | `swiss-ai/Apertus-8B-2509` | Apache 2.0 | 2026-10 |
-| [greek-apertus-8b-instruct](https://huggingface.co/glossAPI/greek-apertus-8b-instruct) | Instruct εκδοχή του παραπάνω | `glossAPI/apertus-8b-greek-cpt` | Apache 2.0 | 2026-10 |
-
-## Ταξινομητής ποικιλιών
-
-Fine-tuned GreekBERT που κατατάσσει ένα απόσπασμα σε μία από τέσσερις κατηγορίες: **αρχαία/προμεσαιωνική**, **κνε/λογοτεχνικό**, **δημοτική**, **καθαρεύουσα**. Υπάρχει και δεύτερος, δυαδικός ταξινομητής «αρχαία ή όχι».
-
-- Κώδικας εκπαίδευσης και δεδομένα: φάκελος [`Greek_variety_classification/`](https://github.com/eellak/glossAPI/tree/master/Greek_variety_classification) στο repo του κώδικα (notebooks, CSV εκπαίδευσης, μοντέλα σε zip).
-- Σχετικό dataset: [95k_deigma_ellinikis](https://huggingface.co/datasets/glossAPI/95k_deigma_ellinikis).
-- Γλωσσολογικό υπόβαθρο: [Ποικιλίες της ελληνικής](../linguistics/varieties.md).
+| Μοντέλο | Τι κάνει | Base model | Άδεια |
+|---|---|---|---|
+| [Kategoriopoiitis_Ellinikon_Poikilion](https://huggingface.co/glossAPI/Kategoriopoiitis_Ellinikon_Poikilion) | Classifier ποικιλιών της ελληνικής | `nlpaueb/bert-base-greek-uncased-v1` (GreekBERT) | EUPL 1.1 |
+| [apertus-8b-greek-cpt](https://huggingface.co/glossAPI/apertus-8b-greek-cpt) | Continued pretraining στα ελληνικά | `swiss-ai/Apertus-8B-2509` | Apache 2.0 |
+| [greek-apertus-8b-instruct](https://huggingface.co/glossAPI/greek-apertus-8b-instruct) | Instruct μοντέλο (v0.5 preview) | `glossAPI/apertus-8b-greek-cpt` | Apache 2.0 |
 
 ## Greek Apertus 8B
 
-Ελληνική προσαρμογή του ανοιχτού μοντέλου Apertus 8B. Η εκπαίδευση έγινε σε στάδια, και για καθένα υπάρχει δημοσιευμένο dataset:
+Ελληνική προσαρμογή του ανοιχτού μοντέλου [Apertus 8B](https://huggingface.co/swiss-ai/Apertus-8B-2509). Το compute προήλθε από grant του Swiss AI στο CSCS. Και τα δύο μοντέλα είναι gated: για πρόσβαση, ο χρήστης δέχεται να μοιραστεί στοιχεία επικοινωνίας.
 
 ```mermaid
 flowchart LR
-    A[swiss-ai/Apertus-8B-2509] -->|CPT σε νεοελληνικά + HPLT| B[apertus-8b-greek-cpt]
-    B -->|SFT 1ου σταδίου| C[SFT]
-    C -->|SFT 2ου σταδίου, chat SFT, preference pairs| D[greek-apertus-8b-instruct]
+    A[swiss-ai/Apertus-8B-2509] -->|continued pretraining| B[apertus-8b-greek-cpt]
+    B -->|SFT: γενικά instructions| C[stage 1]
+    C -->|SFT: ελληνικά μαθηματικά + συνομιλία| D[greek-apertus-8b-instruct]
     D1[(apertus-8b-greek-cpt-modern-greek-train)] -.-> B
     D2[(greek-apertus-sft-data)] -.-> C
     D3[(greek-apertus-post-training-data)] -.-> D
 ```
 
-Η συλλογή στο HF περιγράφει τέσσερα στοιχεία: συνεχιζόμενη προεκπαίδευση, γενικό instruction tuning, ελληνικά μαθηματικά και conversation tuning.
+### Continued pretraining
 
-!!! todo "Προς συμπλήρωση από την ομάδα"
-    - Πού είναι ο κώδικας εκπαίδευσης (configs, scripts, framework);
-    - Σε ποιο υλικό εκπαιδεύτηκε (GPU, ώρες) και ποιος το παρείχε; Είναι ακόμη διαθέσιμο;
-    - Ποια αξιολόγηση έγινε (benchmarks, αποτελέσματα); Πού είναι τα αποτελέσματα;
-    - Υπάρχουν ενδιάμεσα checkpoints που αξίζει να κρατηθούν; Πού βρίσκονται;
-    - Ποιο ήταν το επόμενο βήμα που σχεδιάζατε;
-    - Τα scripts του `cleaning_scripts/` (row-sharded καθαρισμός HPLT) χρησιμοποιήθηκαν για τα δεδομένα CPT; Επιβεβαιώστε.
+- **76,685 δισ. tokens**, με mix **79% νέα ελληνικά, 20% replay σε άλλες γλώσσες, 1% παλαιότερα ελληνικά**.
+- Το **vocabulary επεκτάθηκε σε 148.992 tokens**. Το tokenizer extension φιλοξενείται στον λογαριασμό `fffoivos` στο Hugging Face.
+- 18 checkpoints και δύο checkpoint averages. Το branch `main` είναι το τελευταίο checkpoint. Το προτεινόμενο checkpoint είναι το `base-avg30B-50B`, με GreekMMLU 56,78%.
+- Training data: [apertus-8b-greek-cpt-modern-greek-train](https://huggingface.co/datasets/glossAPI/apertus-8b-greek-cpt-modern-greek-train) (49,6 εκατ. γραμμές).
+
+### Instruct μοντέλο
+
+Τρία στάδια SFT πάνω στο CPT μοντέλο:
+
+1. Γενικό instruction tuning ([greek-apertus-sft-data](https://huggingface.co/datasets/glossAPI/greek-apertus-sft-data)).
+2. Ελληνικά μαθηματικά (`recipe3` στο [greek-apertus-post-training-data](https://huggingface.co/datasets/glossAPI/greek-apertus-post-training-data)).
+3. Ελληνική συνομιλία (`stage3-sft-chat-P` στο ίδιο dataset).
+
+Αποτελέσματα, όπως τα αναφέρει η model card (accuracy %):
+
+| Μοντέλο | GreekMMLU | Greek IFEval | Greek GSM8K |
+|---|---|---|---|
+| **Greek Apertus Instruct** | **70,52** | 65,80 | 59,67 |
+| Greek Apertus stage 1 | 69,95 | **67,28** | 54,21 |
+| Krikri 1.0 | 67,94 | 63,77 | 71,72 |
+| Krikri 1.5 | 67,69 | 54,90 | **73,01** |
+| Apertus Instruct | 66,50 | 54,90 | 56,18 |
+
+Το μοντέλο ξεπερνά το αρχικό Apertus Instruct και στους τρεις δείκτες, και τα μοντέλα Krikri στο GreekMMLU και στο Greek IFEval. Υστερεί όμως σημαντικά από τα Krikri στα μαθηματικά (Greek GSM8K). Αυτό είναι το προφανές επόμενο βήμα βελτίωσης.
+
+> [!NOTE]
+> Ο κώδικας εκπαίδευσης, τα hyperparameters και το framework εκπαίδευσης δεν έχουν δημοσιευτεί. Οι model cards περιέχουν μόνο παραδείγματα inference (Transformers, vLLM, SGLang). Όποιος συνεχίσει την εκπαίδευση θα ξεκινήσει από τα δημοσιευμένα checkpoints και datasets.
+
+## Classifier ποικιλιών
+
+Fine-tuned GreekBERT, με δύο linear layers των 256 νευρώνων στην κεφαλή, που κατατάσσει ένα απόσπασμα σε τέσσερις κατηγορίες:
+
+| Label | Κατηγορία |
+|---|---|
+| 0 | αρχαία / προμεσαιωνική |
+| 1 | ΚΝΕ (Κοινή Νεοελληνική) |
+| 2 | δημοτική |
+| 3 | καθαρεύουσα |
+
+- **Training data**: 5.020 αποσπάσματα με annotation από ομάδα γλωσσολόγων. Τα κείμενα προέρχονται από Project Gutenberg, Europarl, Wiki, HNC, Βίβλο, GlobalVoices και ParaCrawl.
+- **Αποτέλεσμα**: ~94% accuracy μετά από ένα epoch.
+- Κώδικας, notebooks και δεδομένα: φάκελος [`Greek_variety_classification/`](https://github.com/eellak/glossAPI/tree/master/Greek_variety_classification) στο repo του κώδικα. Εκεί υπάρχει και δεύτερος, δυαδικός classifier («αρχαία ή όχι»).
+- Σχετικό dataset: [95k_deigma_ellinikis](https://huggingface.co/datasets/glossAPI/95k_deigma_ellinikis).
+
+> [!TIP]
+> Το παράδειγμα χρήσης της model card φορτώνει το μοντέλο με `AutoModel`, που επιστρέφει μόνο τον encoder χωρίς την κεφαλή ταξινόμησης. Για προβλέψεις χρειάζεται η κεφαλή, όπως ορίζεται στα notebooks του repo.
+
+Περισσότερα για τις ποικιλίες: [Ποικιλίες της ελληνικής](../linguistics/varieties.md).

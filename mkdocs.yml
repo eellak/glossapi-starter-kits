@@ -1,6 +1,8 @@
-site_name: GlossAPI Handbook
-site_description: Οδηγός συνέχειας για το GlossAPI — τι υπάρχει, πώς δουλεύει, πώς συνεχίζει κανείς
-# repo_url: https://github.com/eellak/glossAPI-handbook   # ενεργοποιήστε όταν ανέβει το repo
+site_name: GlossAPI Starter Kits
+site_description: Ο οδηγός συνέχειας του GlossAPI — datasets, κώδικας, workflow και starter kits για όποιον θέλει να συνεχίσει το project
+repo_url: https://github.com/eellak/glossapi-starter-kits
+repo_name: eellak/glossapi-starter-kits
+edit_uri: edit/main/docs/
 docs_dir: docs
 
 theme:
@@ -12,13 +14,16 @@ theme:
     - navigation.top
     - navigation.indexes
     - content.code.copy
+    - content.action.edit
     - search.highlight
   palette:
     - scheme: default
+      primary: indigo
       toggle:
         icon: material/weather-night
         name: Σκούρο θέμα
     - scheme: slate
+      primary: indigo
       toggle:
         icon: material/weather-sunny
         name: Φωτεινό θέμα
@@ -27,7 +32,7 @@ nav:
   - Αρχική:
       - index.md
       - Κατάσταση του project: status.md
-  - Ξεκινώντας:
+  - Starter kits:
       - start/index.md
       - Developer: start/developer.md
       - Data engineer: start/data-engineer.md
@@ -37,12 +42,12 @@ nav:
       - datasets/index.md
       - Κατάλογος: datasets/catalog.md
       - Μοντέλα: datasets/models.md
-      - Συνταγές ανά dataset:
-          - datasets/recipes/index.md
-          - "Παράδειγμα: diavgeia": datasets/recipes/diavgeia.md
+      - Datasheets:
+          - datasets/datasheets/index.md
+          - diavgeia: datasets/datasheets/diavgeia.md
       - Templates:
-          - Κάρτα dataset: datasets/templates/dataset-card.md
-          - Συνταγή dataset: datasets/templates/dataset-recipe.md
+          - Dataset card: datasets/templates/dataset-card.md
+          - Datasheet: datasets/templates/datasheet.md
   - Επικαιροποίηση:
       - updates/index.md
       - Runbook: updates/runbook.md
@@ -51,22 +56,23 @@ nav:
   - Κώδικας:
       - code/index.md
       - Οι πρώτες 2 ώρες: code/first-steps.md
-      - Κατάσταση & εκκρεμότητες: code/state.md
+      - Κατάσταση & περιορισμοί: code/state.md
   - Γλωσσολογικά:
       - linguistics/index.md
       - Ποικιλίες της ελληνικής: linguistics/varieties.md
-      - Οδηγίες annotation: linguistics/annotation.md
-  - Πώς δουλεύουμε:
+      - Annotation guidelines: linguistics/annotation.md
+  - Workflow:
       - workflow/index.md
       - Εργαλεία & συμβάσεις: workflow/tools.md
       - Άδειες & νομικά: workflow/licensing.md
-  - Παράδοση:
-      - handover/index.md
-      - Backlog & επόμενα βήματα: handover/backlog.md
-      - Συνεισφορά στο handbook: handover/contributing.md
+  - Συνέχεια:
+      - continuity/index.md
+      - Backlog: continuity/backlog.md
+      - Συνεισφορά: continuity/contributing.md
 
 markdown_extensions:
   - admonition
+  - github-callouts
   - attr_list
   - md_in_html
   - tables
