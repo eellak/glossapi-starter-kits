@@ -1,0 +1,39 @@
+name: Πρόβλημα σε dataset
+description: Αναφέρετε λάθος, ελλιπή δεδομένα ή ζήτημα άδειας σε dataset του GlossAPI
+title: "[Dataset] "
+labels: ["dataset"]
+body:
+  - type: input
+    id: dataset
+    attributes:
+      label: Dataset
+      placeholder: π.χ. glossAPI/diavgeia
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Έκδοση / revision
+      description: Tag ή commit που χρησιμοποιήσατε, αν το ξέρετε
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Είδος προβλήματος
+      options:
+        - Χαλασμένο κείμενο (κωδικοποίηση, OCR, mojibake)
+        - Διπλότυπα
+        - Ελλιπή δεδομένα (λείπουν περίοδοι/έγγραφα)
+        - Λάθος μεταδεδομένα
+        - Ζήτημα άδειας ή πνευματικών δικαιωμάτων
+        - Προσωπικά δεδομένα
+        - Η κάρτα είναι λάθος ή ελλιπής
+        - Άλλο
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Περιγραφή
+      description: Τι βρήκατε, πού (id γραμμής, αρχείο), και τι περιμένατε. Για προσωπικά δεδομένα, μην τα αντιγράψετε εδώ· δώστε μόνο το id.
+    validations:
+      required: true

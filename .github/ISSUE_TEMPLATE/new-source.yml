@@ -1,0 +1,63 @@
+name: Πρόταση νέας πηγής
+description: Προτείνετε πηγή ελληνικού κειμένου για νέο dataset του GlossAPI
+title: "[Νέα πηγή] "
+labels: ["νέα πηγή"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ευχαριστούμε για την πρόταση! Δείτε πρώτα τον [κατάλογο](https://glossapi.gr) ότι η πηγή δεν υπάρχει ήδη, και το backlog στο wiki της ΕΕΛΛΑΚ.
+  - type: input
+    id: name
+    attributes:
+      label: Όνομα πηγής
+      placeholder: π.χ. Ψηφιακό αποθετήριο του Πανεπιστημίου Χ
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL
+    validations:
+      required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: Τι περιέχει
+      description: Είδος κειμένων, εποχή, θεματολογία, ποικιλία της ελληνικής
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Εκτίμηση όγκου
+      placeholder: π.χ. ~5.000 PDF, ~20.000 άρθρα
+  - type: dropdown
+    id: access
+    attributes:
+      label: Πώς είναι προσβάσιμο το υλικό
+      options:
+        - API
+        - Μαζική λήψη (dump, OAI-PMH κ.λπ.)
+        - Μόνο μέσω ιστοσελίδων (scraping)
+        - Δεν ξέρω
+    validations:
+      required: true
+  - type: textarea
+    id: license
+    attributes:
+      label: Άδεια / όροι χρήσης
+      description: Τι λένε οι όροι της πηγής; Link στη σχετική σελίδα. Αν δεν ξέρετε, γράψτε «δεν ξέρω».
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Γιατί αξίζει
+      description: Τι κενό καλύπτει στα υπάρχοντα datasets;
+  - type: checkboxes
+    id: volunteer
+    attributes:
+      label: Συμμετοχή
+      options:
+        - label: Θα ήθελα να αναλάβω εγώ τη δημιουργία του dataset

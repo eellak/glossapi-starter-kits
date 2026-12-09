@@ -1,0 +1,96 @@
+site_name: GlossAPI Handbook
+site_description: Οδηγός συνέχειας για το GlossAPI — τι υπάρχει, πώς δουλεύει, πώς συνεχίζει κανείς
+# repo_url: https://github.com/eellak/glossAPI-handbook   # ενεργοποιήστε όταν ανέβει το repo
+docs_dir: docs
+
+theme:
+  name: material
+  language: el
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Σκούρο θέμα
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Φωτεινό θέμα
+
+nav:
+  - Αρχική:
+      - index.md
+      - Κατάσταση του project: status.md
+  - Ξεκινώντας:
+      - start/index.md
+      - Developer: start/developer.md
+      - Data engineer: start/data-engineer.md
+      - Γλωσσολόγος: start/linguist.md
+      - Εθελοντές & πρακτική: start/internship.md
+  - Datasets:
+      - datasets/index.md
+      - Κατάλογος: datasets/catalog.md
+      - Μοντέλα: datasets/models.md
+      - Συνταγές ανά dataset:
+          - datasets/recipes/index.md
+          - "Παράδειγμα: diavgeia": datasets/recipes/diavgeia.md
+      - Templates:
+          - Κάρτα dataset: datasets/templates/dataset-card.md
+          - Συνταγή dataset: datasets/templates/dataset-recipe.md
+  - Επικαιροποίηση:
+      - updates/index.md
+      - Runbook: updates/runbook.md
+      - Εκδόσεις & changelog: updates/versioning.md
+      - Checklist δημοσίευσης: updates/publish-checklist.md
+  - Κώδικας:
+      - code/index.md
+      - Οι πρώτες 2 ώρες: code/first-steps.md
+      - Κατάσταση & εκκρεμότητες: code/state.md
+  - Γλωσσολογικά:
+      - linguistics/index.md
+      - Ποικιλίες της ελληνικής: linguistics/varieties.md
+      - Οδηγίες annotation: linguistics/annotation.md
+  - Πώς δουλεύουμε:
+      - workflow/index.md
+      - Εργαλεία & συμβάσεις: workflow/tools.md
+      - Άδειες & νομικά: workflow/licensing.md
+  - Παράδοση:
+      - handover/index.md
+      - Backlog & επόμενα βήματα: handover/backlog.md
+      - Συνεισφορά στο handbook: handover/contributing.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - pymdownx.details
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+
+validation:
+  links:
+    anchors: warn
+
+hooks:
+  - scripts/mkdocs_hooks.py
+
+plugins:
+  - search
