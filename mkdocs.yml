@@ -1,0 +1,101 @@
+site_name: GlossAPI Starter Kits
+site_description: Ο οδηγός του GlossAPI για νέους contributors — datasets, κώδικας, workflow και starter kits
+repo_url: https://github.com/eellak/glossapi-starter-kits
+repo_name: eellak/glossapi-starter-kits
+edit_uri: edit/main/docs/
+docs_dir: docs
+
+theme:
+  name: material
+  language: el
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - content.code.copy
+    - content.action.edit
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Σκούρο θέμα
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Φωτεινό θέμα
+
+nav:
+  - Αρχική:
+      - index.md
+  - Starter kits:
+      - start/index.md
+      - Developer: start/developer.md
+      - Data engineer: start/data-engineer.md
+      - Γλωσσολόγος: start/linguist.md
+      - Εθελοντές & πρακτική: start/internship.md
+  - Datasets:
+      - datasets/index.md
+      - Κατάλογος: datasets/catalog.md
+      - Μοντέλα: datasets/models.md
+      - Datasheets:
+          - datasets/datasheets/index.md
+          - diavgeia: datasets/datasheets/diavgeia.md
+      - Templates:
+          - Dataset card: datasets/templates/dataset-card.md
+          - Datasheet: datasets/templates/datasheet.md
+  - Επικαιροποίηση:
+      - updates/index.md
+      - Runbook: updates/runbook.md
+      - Εκδόσεις & changelog: updates/versioning.md
+      - Checklist δημοσίευσης: updates/publish-checklist.md
+  - Κώδικας:
+      - code/index.md
+      - Οι πρώτες 2 ώρες: code/first-steps.md
+      - Κατάσταση & περιορισμοί: code/state.md
+  - Γλωσσολογικά:
+      - linguistics/index.md
+      - Ποικιλίες της ελληνικής: linguistics/varieties.md
+      - Annotation guidelines: linguistics/annotation.md
+  - Workflow:
+      - workflow/index.md
+      - Εργαλεία & συμβάσεις: workflow/tools.md
+      - Άδειες & νομικά: workflow/licensing.md
+  - Πόροι & πρόσβαση:
+      - resources/index.md
+      - Backlog: resources/backlog.md
+      - Συνεισφορά: resources/contributing.md
+
+markdown_extensions:
+  - admonition
+  - github-callouts
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - pymdownx.details
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+
+validation:
+  links:
+    anchors: warn
+
+hooks:
+  - scripts/mkdocs_hooks.py
+
+plugins:
+  - search

@@ -1,0 +1,762 @@
+# Κατάλογος datasets του GlossAPI: η μία πηγή αλήθειας.
+#
+# Από αυτό το αρχείο παράγεται η σελίδα docs/datasets/catalog.md
+# (scripts/build_catalog.py, τρέχει αυτόματα σε κάθε `mkdocs build` / `mkdocs serve`).
+# Για αλλαγές στον κατάλογο, αλλάζετε ΜΟΝΟ αυτό το αρχείο.
+#
+# Πηγές (Δεκέμβριος 2026): το API του Hugging Face (id, άδεια HF, ημερομηνίες, gating)
+# και το χρονολόγιο του glossapi.gr (μήνας, μέγεθος, tokens, άδεια site).
+# Τα tokens είναι όπως τα δίνει το site (tokenizer του GreekBERT, nlpaueb/bert-base-greek-uncased-v1).
+#
+# Πεδία
+#   id               όνομα στο HF (glossAPI/<id>)
+#   title            σύντομος ελληνικός τίτλος
+#   category         θεματική ομάδα (βλ. CATEGORIES στο scripts/build_catalog.py)
+#   source           από πού προέρχεται το υλικό
+#   source_url       αρχική πηγή (όπου είναι γνωστή)
+#   kind             live | growing | static | derived
+#                      live    = ενεργή πηγή, παράγει νέο υλικό συνεχώς (εβδομαδιαία/μηνιαία)
+#                      growing = αποθετήριο ή περιοδικό που μεγαλώνει λίγες φορές τον χρόνο
+#                      static  = κλειστό σύνολο κειμένων, αλλάζει μόνο με διορθώσεις
+#                      derived = παράγωγο άλλων datasets (π.χ. training data μοντέλων)
+#   license_hf       άδεια στη dataset card του HF (null = δεν δηλώνεται)
+#   license_site     άδεια όπως εμφανίζεται στο glossapi.gr
+#   size, tokens     όπως στο glossapi.gr
+#   site_month       μήνας εμφάνισης στο χρονολόγιο του site (YYYY-MM)
+#   hf_created       δημιουργία στο HF
+#   hf_modified      τελευταία αλλαγή στο HF (Δεκέμβριος 2026)
+#   gated            auto (πρόσβαση με αυτόματη έγκριση) | false (ανοιχτό)
+#   collection_code  δημόσιος κώδικας συλλογής/επεξεργασίας (όπου υπάρχει)
+#   datasheet        αρχείο στο docs/datasets/datasheets/ (χωρίς .md)
+#   notes            σημειώσεις
+
+
+- id: dimodis_logotexnia
+  title: Δημώδης λογοτεχνία
+  category: literature
+  source: Κείμενα δημώδους λογοτεχνίας
+  kind: static
+  license_hf: other
+  license_site: CC
+  size: 384 KB
+  tokens: 96000
+  site_month: 2024-11
+  hf_created: 2024-11-06
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: 95k_deigma_ellinikis
+  title: Δείγμα 95 χιλ. προτάσεων σε 3 ποικιλίες
+  category: language-resources
+  source: Προτάσεις από 3 ποικιλίες της ελληνικής (δεδομένα του ταξινομητή ποικιλιών)
+  kind: static
+  license_hf: null
+  license_site: CC
+  size: 28.3 MB
+  tokens: 2940000
+  site_month: 2024-11
+  hf_created: 2024-09-20
+  hf_modified: 2026-07-21
+  gated: auto
+  collection_code: https://github.com/eellak/glossAPI/tree/master/Greek_variety_classification
+  notes: Συνδέεται με το μοντέλο Kategoriopoiitis_Ellinikon_Poikilion.
+
+- id: Ellinika_Keimena_Project_Gutenberg
+  title: Ελληνικά κείμενα του Project Gutenberg
+  category: literature
+  source: Project Gutenberg
+  source_url: https://www.gutenberg.org
+  kind: static
+  license_hf: cc-by-4.0
+  license_site: CC
+  size: 38.9 MB
+  tokens: 12300000
+  site_month: 2024-11
+  hf_created: 2024-11-11
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: School_books
+  title: Σχολικά βιβλία Πρωτοβάθμιας και Δευτεροβάθμιας
+  category: education
+  source: Σχολικά βιβλία
+  kind: static
+  license_hf: null
+  license_site: CC BY-NC-ND 4.0
+  size: 295.5 MB
+  tokens: 103000000
+  site_month: 2024-12
+  hf_created: 2024-10-14
+  hf_modified: 2026-08-20
+  gated: auto
+
+- id: klasikh_arx_ell_grammateia
+  title: Κλασική αρχαία ελληνική γραμματεία
+  category: literature
+  source: Κείμενα της αρχαιότητας
+  kind: static
+  license_hf: cc-by-sa-4.0
+  license_site: CC BY-NC-ND 4.0
+  size: 63.8 MB
+  tokens: 20400000
+  site_month: 2024-12
+  hf_created: 2024-11-26
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: Wikisource_Greek_texts
+  title: Ελληνική Βικιθήκη
+  category: literature
+  source: Βικιθήκη (el.wikisource.org)
+  source_url: https://el.wikisource.org
+  kind: growing
+  license_hf: cc-by-sa-3.0
+  license_site: CC
+  size: 116.3 MB
+  tokens: 38000000
+  site_month: 2024-12
+  hf_created: 2024-12-24
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: Ekklisiastika_Keimena
+  title: Λειτουργικά κείμενα της Ορθόδοξης Εκκλησίας
+  category: literature
+  source: Λειτουργικά κείμενα (Ψαλμοί κ.ά.)
+  kind: static
+  license_hf: cc-by-4.0
+  license_site: CC
+  size: 16.7 MB
+  tokens: 6500000
+  site_month: 2025-01
+  hf_created: 2025-01-14
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: 1000_prwta_xronia_ellhnikhs
+  title: Τα 1000 πρώτα χρόνια της ελληνικής
+  category: literature
+  source: Κείμενα από την αρχαιότητα και μετά
+  kind: static
+  license_hf: cc-by-sa-4.0
+  license_site: cc-by-sa-4.0
+  size: 104 MB
+  tokens: 33000000
+  site_month: 2025-01
+  hf_created: 2024-11-26
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: Apothetirio_Pergamos
+  title: Πέργαμος — εργασίες ελληνικών πανεπιστημίων
+  category: academic
+  source: Ψηφιακή βιβλιοθήκη Πέργαμος
+  kind: growing
+  license_hf: cc-by-nc-4.0
+  license_site: CC
+  size: 5.3 GB
+  tokens: 819000000
+  site_month: 2025-03
+  hf_created: 2025-02-18
+  hf_modified: 2026-07-23
+  gated: auto
+
+- id: Apothetirio_Kallipos
+  title: Κάλλιπος — ακαδημαϊκά συγγράμματα
+  category: education
+  source: Αποθετήριο Κάλλιπος
+  kind: growing
+  license_hf: cc-by-nc-sa-4.0
+  license_site: CC
+  size: 572 MB
+  tokens: 196000000
+  site_month: 2025-04
+  hf_created: 2025-03-31
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: ellinika_dedomena_europaikou_koinovouliou
+  title: Ελληνικά έγγραφα του Ευρωπαϊκού Κοινοβουλίου
+  category: public
+  source: Επίσημα έγγραφα του Ευρωπαϊκού Κοινοβουλίου
+  kind: live
+  license_hf: cc-by-sa-4.0
+  license_site: CC
+  size: 1.09 GB
+  tokens: 273000000
+  site_month: 2025-04
+  hf_created: 2025-04-29
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: eurlex-greek-legislation
+  title: Ευρωπαϊκή νομοθεσία (EUR-Lex)
+  category: public
+  source: EUR-Lex
+  source_url: https://eur-lex.europa.eu
+  kind: live
+  license_hf: eupl-1.2
+  license_site: CC
+  size: 2.21 GB
+  tokens: 604000000
+  site_month: 2025-06
+  hf_created: 2025-06-30
+  hf_modified: 2026-07-21
+  gated: auto
+  notes: Η dataset card δηλώνει συλλογή έως 20/6/2025.
+
+- id: openarchives.gr
+  title: OpenArchives.gr
+  category: academic
+  source: Συσσωρευτής ελληνικών αποθετηρίων openarchives.gr
+  source_url: https://www.openarchives.gr
+  kind: growing
+  license_hf: null
+  license_site: other
+  size: 93 GB
+  tokens: 7900000000
+  site_month: 2025-08
+  hf_created: 2025-08-24
+  hf_modified: 2026-07-21
+  gated: auto
+  notes: Επεξεργάστηκε με το pipeline του glossAPI σε GPU στο AWS (βλ. archive/docs/aws_job_distribution.md στο repo του κώδικα·
+    τα scripts εκείνης της διαδικασίας δεν είναι στο repo).
+
+- id: openbook.gr
+  title: openbook.gr
+  category: literature
+  source: openbook.gr
+  source_url: https://www.openbook.gr
+  kind: growing
+  license_hf: cc-by-nc-sa-4.0
+  license_site: other
+  size: 416 MB
+  tokens: 25200000
+  site_month: 2026-01
+  hf_created: 2026-02-06
+  hf_modified: 2026-09-17
+  gated: auto
+  notes: Η έκδοση V1.0 φιλοξενείται πλέον στο Mozilla Data Collective (βλ. dataset card στο HF).
+
+- id: Greek_PhD_Theses_Corpus
+  title: Ελληνικές διδακτορικές διατριβές (1975–2025)
+  category: academic
+  source: Διδακτορικά μέσω OpenArchives.gr
+  kind: growing
+  license_hf: cc-by-nc-sa-4.0
+  license_site: CC
+  size: 7.02 GB
+  tokens: 5340000000
+  site_month: 2026-01
+  hf_created: 2026-02-06
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: istorima
+  title: Ιστορήμα — προφορική ιστορία
+  category: civil-society
+  source: Αρχείο Istorima
+  kind: growing
+  license_hf: cc-by-nc-nd-4.0
+  license_site: all-rights-reserved
+  size: 416.02 MB
+  tokens: 138900000
+  site_month: 2026-03
+  hf_created: 2026-03-16
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: pandemos
+  title: Πάνδημος — Πάντειο Πανεπιστήμιο
+  category: academic
+  source: Ιδρυματικό αποθετήριο Παντείου
+  kind: growing
+  license_hf: cc-by-nc-nd-4.0
+  license_site: CC BY-NC 4.0
+  size: 1.58 GB
+  tokens: 697000000
+  site_month: 2026-11
+  hf_created: 2026-03-17
+  hf_modified: 2026-11-02
+  gated: false
+
+- id: eellak-articles
+  title: Άρθρα του δικτύου ιστοτόπων ΕΕΛΛΑΚ
+  category: civil-society
+  source: WordPress multisite της ΕΕΛΛΑΚ
+  source_url: https://eellak.ellak.gr
+  kind: live
+  license_hf: cc-by-sa-4.0
+  license_site: cc-by-sa-4.0
+  size: 25.10 MB
+  tokens: 8500000
+  site_month: 2026-04
+  hf_created: 2026-03-19
+  hf_modified: 2026-07-21
+  gated: auto
+  notes: Βλ. και το ellakv2 (ευρύτερη, νεότερη συλλογή).
+
+- id: modern-greek-dictionary
+  title: Λεξικό της Κοινής Νεοελληνικής (Τριανταφυλλίδη)
+  category: language-resources
+  source: Λεξικό Τριανταφυλλίδη
+  kind: static
+  license_hf: cc-by-nc-nd-4.0
+  license_site: CC
+  size: 33 MB
+  tokens: 4900000
+  site_month: 2026-03
+  hf_created: 2026-03-30
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: ert-press
+  title: Δελτία Τύπου ΕΡΤ
+  category: media
+  source: ΕΡΤ
+  kind: live
+  license_hf: other
+  license_site: all-rights-reserved
+  size: 36.4 MB
+  tokens: 9800000
+  site_month: 2026-04
+  hf_created: 2026-04-01
+  hf_modified: 2026-09-17
+  gated: auto
+
+- id: amna-press
+  title: Ειδήσεις ΑΠΕ-ΜΠΕ
+  category: media
+  source: Ιστότοπος ΑΠΕ-ΜΠΕ
+  kind: live
+  license_hf: other
+  license_site: other
+  size: 1.48 GB
+  tokens: 158200000
+  site_month: 2026-04
+  hf_created: 2026-04-08
+  hf_modified: 2026-09-17
+  gated: auto
+
+- id: artos-zois
+  title: Άρτος Ζωής — Δελτίο Βιβλικών Μελετών
+  category: academic
+  source: Αρχείο του περιοδικού
+  kind: growing
+  license_hf: cc-by-nc-nd-4.0
+  license_site: CC BY-NC-ND 4.0
+  size: 6.24 MB
+  tokens: 3000000
+  site_month: 2026-06
+  hf_created: 2026-04-27
+  hf_modified: 2026-07-21
+  gated: auto
+  notes: Στο site εμφανίζεται ως «artoszois (version 2)».
+
+- id: e-nautilia
+  title: Εγχειρίδια Ακαδημιών Εμπορικού Ναυτικού
+  category: education
+  source: 25 εκπαιδευτικά εγχειρίδια
+  kind: static
+  license_hf: cc-by-nc-nd-4.0
+  license_site: CC
+  size: 1.46 MB
+  tokens: 1000000
+  site_month: 2026-04
+  hf_created: 2026-04-30
+  hf_modified: 2026-07-21
+  gated: auto
+  notes: Στο site εμφανίζεται ως «version 2».
+
+- id: archetai
+  title: Archetai
+  category: academic
+  source: Ψηφιακό αρχείο εκδόσεων (OCR)
+  kind: growing
+  license_hf: cc-by-4.0
+  license_site: CC BY 4.0
+  size: 147 MB
+  tokens: 97000000
+  site_month: 2026-05
+  hf_created: 2026-05-07
+  hf_modified: 2026-07-21
+  gated: auto
+  notes: Νέα και αρχαία ελληνικά.
+
+- id: greek-national-theatre-corpus
+  title: Τύπος για το Εθνικό Θέατρο
+  category: media
+  source: Αρχείο δημοσιευμάτων για το Εθνικό Θέατρο
+  kind: static
+  license_hf: cc-by-nc-nd-4.0
+  license_site: CC BY-NC-ND 4.0
+  size: 42.58 MB
+  tokens: 11000000
+  site_month: 2026-05
+  hf_created: 2026-05-21
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: ellakv2
+  title: Άρθρα ΕΕΛΛΑΚ και άλλων ιστοτόπων (v2)
+  category: civil-society
+  source: WordPress multisite
+  kind: live
+  license_hf: cc-by-nc-nd-4.0
+  license_site: CC
+  size: 820 MB
+  tokens: 358000000
+  site_month: 2026-05
+  hf_created: 2026-05-21
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: elocus
+  title: E-Locus — Πανεπιστήμιο Κρήτης
+  category: academic
+  source: Ιδρυματικό αποθετήριο
+  kind: growing
+  license_hf: cc-by-nc-sa-4.0
+  license_site: CC BY-NC-SA 4.0
+  size: 1.44 GB
+  tokens: 568000000
+  site_month: 2026-05
+  hf_created: 2026-05-21
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: libiep
+  title: Ιστορικά σχολικά εγχειρίδια (ΙΕΠ)
+  category: education
+  source: Ψηφιακή βιβλιοθήκη ΙΕΠ
+  kind: static
+  license_hf: cc-by-nc-sa-4.0
+  license_site: CC BY-NC-SA 4.0
+  size: 1.46 GB
+  tokens: 510000000
+  site_month: 2026-05
+  hf_created: 2026-05-28
+  hf_modified: 2026-07-21
+  gated: auto
+  notes: Εκτεταμένη κάλυψη ιστορικών ποικιλιών της γραπτής ελληνικής.
+
+- id: libduth
+  title: Ιδρυματικό αποθετήριο ΔΠΘ
+  category: academic
+  source: Δημοκρίτειο Πανεπιστήμιο Θράκης
+  kind: growing
+  license_hf: cc-by-nc-nd-4.0
+  license_site: CC BY-NC-ND 4.0
+  size: 1.4 GB
+  tokens: 716000000
+  site_month: 2026-06
+  hf_created: 2026-05-28
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: heinrich_boell_stiftung
+  title: Ίδρυμα Heinrich Böll (Ελλάδα)
+  category: civil-society
+  source: Αρχείο του ελληνικού γραφείου
+  kind: growing
+  license_hf: cc-by-nc-nd-4.0
+  license_site: CC BY-NC-ND 4.0
+  size: 120 KB
+  tokens: 46000
+  site_month: 2026-06
+  hf_created: 2026-06-04
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: psepheda
+  title: Ψηφίδα — Πανεπιστήμιο Μακεδονίας
+  category: academic
+  source: Ιδρυματικό αποθετήριο
+  kind: growing
+  license_hf: cc-by-nc-nd-4.0
+  license_site: CC BY-NC-ND 4.0
+  size: 2.01 GB
+  tokens: 769000000
+  site_month: 2026-06
+  hf_created: 2026-06-04
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: OpenCouncil
+  title: OpenCouncil — δημοτικά συμβούλια
+  category: public
+  source: Πρακτικά, ατζέντες και απομαγνητοφωνήσεις δημοτικών συμβουλίων
+  kind: live
+  license_hf: other
+  license_site: other
+  size: 74.2 MB
+  tokens: 11000000
+  site_month: 2026-06
+  hf_created: 2026-06-09
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: diavgeia
+  title: Διαύγεια — αποφάσεις του δημόσιου τομέα
+  category: public
+  source: Διαύγεια OpenData API
+  source_url: https://diavgeia.gov.gr
+  kind: live
+  license_hf: cc-by-4.0
+  license_site: CC BY 4.0
+  size: 160 GB
+  tokens: 36800000000
+  site_month: 2026-06
+  hf_created: 2026-06-11
+  hf_modified: 2026-12-04
+  gated: auto
+  datasheet: diavgeia
+  notes: Το μεγαλύτερο dataset (~65% των tokens). Η dataset card το χαρακτηρίζει «ongoing» και όχι ακόμη πλήρες ιστορικό αρχείο·
+    λείπουν ολόκληρα έτη. Σαρωμένα PDF χωρίς κείμενο εξαιρέθηκαν και καταγράφηκαν ως «χρειάζονται OCR».
+
+- id: new-sociology
+  title: Νέα Κοινωνιολογία
+  category: academic
+  source: newsociology.gr
+  source_url: https://www.newsociology.gr
+  kind: growing
+  license_hf: cc-by-nc-nd-4.0
+  license_site: CC BY 4.0
+  size: 14.5 MB
+  tokens: 6000000
+  site_month: 2026-06
+  hf_created: 2026-06-12
+  hf_modified: 2026-07-21
+  gated: auto
+
+- id: ecclesia
+  title: Εκκλησία της Ελλάδος (ιστότοπος)
+  category: civil-society
+  source: Επίσημος ιστότοπος της Εκκλησίας της Ελλάδος
+  kind: live
+  license_hf: other
+  license_site: CC
+  size: 294 MB
+  tokens: 136400000
+  site_month: 2026-07
+  hf_created: 2026-07-06
+  hf_modified: 2026-09-17
+  gated: false
+
+- id: hellenic-parliament-legislative-work
+  title: Νομοθετικό έργο της Βουλής
+  category: public
+  source: Νομοθετική πύλη της Βουλής
+  kind: live
+  license_hf: other
+  license_site: CC
+  size: 39.4 MB
+  tokens: 70000000
+  site_month: 2026-07
+  hf_created: 2026-07-07
+  hf_modified: 2026-07-21
+  gated: false
+  notes: Στο glossapi.gr, το μέγεθος (39.4 MB) και τα tokens (70M) δεν συμφωνούν μεταξύ τους.
+
+- id: greek-political-parties
+  title: Ιστότοποι ελληνικών πολιτικών κομμάτων
+  category: public
+  source: Επίσημοι ιστότοποι κομμάτων
+  kind: live
+  license_hf: null
+  license_site: CC
+  size: 240 MB
+  tokens: 52500000
+  site_month: 2026-07
+  hf_created: 2026-07-21
+  hf_modified: 2026-11-09
+  gated: auto
+
+- id: elivip
+  title: ΕΛΙΒΙΠ — Ελληνικό Ίδρυμα Βιβλίου και Πολιτισμού
+  category: civil-society
+  source: Ιστότοπος ΕΛΙΒΙΠ
+  kind: growing
+  license_hf: other
+  license_site: all-rights-reserved
+  size: 277 MB
+  tokens: 114000000
+  site_month: 2026-07
+  hf_created: 2026-07-21
+  hf_modified: 2026-07-23
+  gated: auto
+
+- id: mitos
+  title: Μίτος — Εθνικό Μητρώο Διοικητικών Διαδικασιών
+  category: public
+  source: mitos.gov.gr
+  kind: live
+  license_hf: cc-by-sa-4.0
+  license_site: cc-by-sa-4.0
+  size: 18.3 MB
+  tokens: 9000000
+  site_month: 2026-07
+  hf_created: 2026-07-28
+  hf_modified: 2026-07-28
+  gated: false
+
+- id: diaNEOsis
+  title: διαΝΕΟσις
+  category: civil-society
+  source: Ιστότοπος διαΝΕΟσις
+  kind: growing
+  license_hf: other
+  license_site: all-rights-reserved
+  size: 60.3 MB
+  tokens: 23000000
+  site_month: 2026-08
+  hf_created: 2026-08-14
+  hf_modified: 2026-08-14
+  gated: false
+
+- id: repository_edulll
+  title: eDulll — ψηφιακή βιβλιοθήκη
+  category: education
+  source: Ψηφιακή βιβλιοθήκη eDulll
+  kind: growing
+  license_hf: other
+  license_site: all-rights-reserved
+  size: 34.4 MB
+  tokens: 17000000
+  site_month: 2026-08
+  hf_created: 2026-08-25
+  hf_modified: 2026-09-17
+  gated: false
+
+- id: DYAS
+  title: ΔΥΑΣ — βιβλιοθήκη ψηφιακών ανθρωπιστικών επιστημών
+  category: academic
+  source: DYAS
+  kind: growing
+  license_hf: cc-by-nc-sa-4.0
+  license_site: CC
+  size: 1.4 MB
+  tokens: 760000
+  site_month: 2026-08
+  hf_created: 2026-08-28
+  hf_modified: 2026-09-08
+  gated: false
+
+- id: HCAVS
+  title: Περιοδικό HCAVS (κτηνιατρική)
+  category: academic
+  source: Περιοδικό της Hellenic Companion Animal Veterinary Society
+  kind: growing
+  license_hf: other
+  license_site: all-rights-reserved
+  size: 5.7 MB
+  tokens: 2300000
+  site_month: 2026-09
+  hf_created: 2026-09-15
+  hf_modified: 2026-09-17
+  gated: false
+
+- id: freebooks
+  title: freebooks.gr
+  category: literature
+  source: freebooks.gr
+  source_url: https://www.freebooks.gr
+  kind: growing
+  license_hf: other
+  license_site: other
+  size: null
+  tokens: 12160000
+  site_month: 2026-09
+  hf_created: 2026-09-24
+  hf_modified: 2026-09-28
+  gated: false
+
+- id: pasithee
+  title: Πασιθέη — Πανεπιστήμιο Πατρών
+  category: academic
+  source: Ψηφιακό αρχείο περιοδικών και πρακτικών συνεδρίων
+  kind: growing
+  license_hf: other
+  license_site: other
+  size: null
+  tokens: 15400000
+  site_month: 2026-09
+  hf_created: 2026-09-29
+  hf_modified: 2026-10-02
+  gated: false
+
+- id: OpenGov_Deliberations
+  title: Δημόσιες διαβουλεύσεις opengov.gr
+  category: public
+  source: Πλατφόρμα ηλεκτρονικής διαβούλευσης opengov.gr
+  source_url: https://www.opengov.gr
+  kind: live
+  license_hf: cc-by-4.0
+  license_site: CC BY 4.0
+  size: null
+  tokens: 137300000
+  site_month: 2026-10
+  hf_created: 2026-10-02
+  hf_modified: 2026-10-12
+  gated: auto
+
+- id: Bank_of_Greece
+  title: Δημοσιεύσεις Τράπεζας της Ελλάδος (1997–2026)
+  category: public
+  source: 1.025 δημοσιεύσεις της Τράπεζας της Ελλάδος
+  kind: live
+  license_hf: other
+  license_site: other
+  size: null
+  tokens: 32800000
+  site_month: 2026-11
+  hf_created: 2026-11-09
+  hf_modified: 2026-11-24
+  gated: false
+  notes: Η dataset card παραπέμπει στους όρους χρήσης της ΤτΕ, που πρέπει να ελέγχονται πριν από αναδιανομή ή εμπορική χρήση.
+
+# --- Training data μοντέλων (δεν εμφανίζονται στο χρονολόγιο του site) ---
+
+- id: apertus-8b-greek-cpt-modern-greek-train
+  title: Greek Apertus 8B — continued pretraining data
+  category: training
+  source: Packed training stream από νεοελληνικά έγγραφα και τμήμα του HPLT
+  kind: derived
+  license_hf: null
+  license_site: null
+  size: null
+  tokens: null
+  site_month: null
+  hf_created: 2026-10-01
+  hf_modified: 2026-10-30
+  gated: auto
+  notes: Δεδομένα του continued pretraining του Greek Apertus 8B (49,6 εκατ. γραμμές στο HF). Το repo του κώδικα περιέχει
+    scripts καθαρισμού του HPLT στον φάκελο cleaning_scripts/.
+
+- id: greek-apertus-sft-data
+  title: Greek Apertus 8B — SFT data (στάδιο 1)
+  category: training
+  source: SFT mixtures
+  kind: derived
+  license_hf: other
+  license_site: null
+  size: null
+  tokens: null
+  site_month: null
+  hf_created: 2026-10-01
+  hf_modified: 2026-10-02
+  gated: auto
+
+- id: greek-apertus-post-training-data
+  title: Greek Apertus 8B — post-training data (στάδια 2–3)
+  category: training
+  source: SFT 2ου σταδίου, chat SFT, preference pairs
+  kind: derived
+  license_hf: other
+  license_site: null
+  size: null
+  tokens: null
+  site_month: null
+  hf_created: 2026-10-01
+  hf_modified: 2026-10-07
+  gated: auto
